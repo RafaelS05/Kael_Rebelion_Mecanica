@@ -29,28 +29,28 @@ namespace Kael
 
         Health playerHealth;
         PlayerShooter shooter;
-        BossOxibot boss;
+        Health bossHealth;
         Coroutine flashRoutine;
 
         void OnEnable()
         {
             ScoreManager.OnScoreChanged += UpdateScore;
-            BossOxibot.OnBossActivated += ShowBoss;
-            BossOxibot.OnBossDefeated += HideBoss;
+            BossEvents.OnActivated += ShowBoss;
+            BossEvents.OnDefeated += HideBoss;
         }
 
         void OnDisable()
         {
             ScoreManager.OnScoreChanged -= UpdateScore;
-            BossOxibot.OnBossActivated -= ShowBoss;
-            BossOxibot.OnBossDefeated -= HideBoss;
+            BossEvents.OnActivated -= ShowBoss;
+            BossEvents.OnDefeated -= HideBoss;
             if (playerHealth != null)
             {
                 playerHealth.OnHealthChanged -= UpdatePlayerHealth;
                 playerHealth.OnDamaged -= HandlePlayerDamaged;
             }
             if (shooter != null) shooter.OnWeaponChanged -= UpdateWeapon;
-            if (boss != null) boss.Health.OnHealthChanged -= UpdateBossHealth;
+            if (bossHealth != null) bossHealth.OnHealthChanged -= UpdateBossHealth;
         }
 
         void Start()
@@ -110,19 +110,20 @@ namespace Kael
             if (scoreText != null) scoreText.text = "PUNTOS " + score.ToString("00000");
         }
 
-        void ShowBoss(BossOxibot b)
+        void ShowBoss(string bossName, Health h)
         {
-            boss = b;
+            if (bossHealth != null) bossHealth.OnHealthChanged -= UpdateBossHealth;
+            bossHealth = h;
             if (bossPanel != null) bossPanel.SetActive(true);
-            if (bossNameText != null) bossNameText.text = b.bossName.ToUpper();
-            b.Health.OnHealthChanged += UpdateBossHealth;
-            UpdateBossHealth(b.Health.Current, b.Health.maxHealth);
+            if (bossNameText != null) bossNameText.text = bossName.ToUpper();
+            h.OnHealthChanged += UpdateBossHealth;
+            UpdateBossHealth(h.Current, h.maxHealth);
         }
 
-        void HideBoss(BossOxibot b)
+        void HideBoss(Health h)
         {
-            if (boss != null) boss.Health.OnHealthChanged -= UpdateBossHealth;
-            boss = null;
+            if (bossHealth != null) bossHealth.OnHealthChanged -= UpdateBossHealth;
+            bossHealth = null;
             if (bossPanel != null) bossPanel.SetActive(false);
         }
 

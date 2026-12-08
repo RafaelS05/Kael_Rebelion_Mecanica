@@ -64,6 +64,7 @@ namespace Kael
                 IsActive = true;
                 Debug.Log("[Boss] " + bossName + " se activó.");
                 OnBossActivated?.Invoke(this);
+                BossEvents.Activated(bossName, health);
                 StartCoroutine(Pattern());
             }
         }
@@ -151,6 +152,7 @@ namespace Kael
 
             if (cameraFollow != null) cameraFollow.Shake(0.4f, 0.3f);
             OnBossDefeated?.Invoke(this);
+            BossEvents.Defeated(health);
             Destroy(gameObject, 0.05f);
         }
     }

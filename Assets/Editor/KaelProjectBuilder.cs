@@ -162,6 +162,7 @@ namespace Kael.EditorTools
         {
             public Sprite kael, chatarra, voltio, electabot, oxibot, bullet, bolt, shockwave, health, weapon;
             public Sprite ground, platform, spikes, door, flag, background;
+            public Sprite blindado, megabot, pressHead, pressShaft, orb;
         }
 
         static Art BuildSprites()
@@ -212,6 +213,12 @@ namespace Kael.EditorTools
             a.door = ProcSprite("Tiles/Puerta", 16, 16, DrawDoor);
             a.flag = ProcSprite("Items/Meta", 16, 32, DrawFlag);
             a.background = ProcSprite("Backgrounds/Fabrica", 128, 64, DrawBackground);
+            // Segunda zona
+            a.blindado = ProcSprite("Enemies/RobotBlindado", 20, 24, DrawBlindado);
+            a.megabot = ProcSprite("Enemies/MegaBot", 56, 64, DrawMegaBot);
+            a.pressHead = ProcSprite("Tiles/PrensaCabeza", 32, 16, DrawPressHead);
+            a.pressShaft = ProcSprite("Tiles/PrensaPiston", 16, 16, DrawPressShaft);
+            a.orb = PixelSprite("Items/EsferaEnergia", new[] { "..ww..", ".wwww.", "wwwwww", "wwwwww", ".wwww.", "..ww.." });
             return a;
         }
 
@@ -326,6 +333,56 @@ namespace Kael.EditorTools
             Rect(px, w, 6, 23, 8, 25, Hex("ffffff"));
         }
 
+        static void DrawBlindado(Color32[] px, int w, int h)
+        {
+            Color32 k = Hex("1a1c2c"), plate = Hex("5b6475"), plateL = Hex("8590a3"), rust = Hex("9c4a25"), eye = Hex("ff7a3a");
+            Rect(px, w, 3, 0, 8, 5, k); Rect(px, w, 4, 1, 7, 4, plate);          // piernas
+            Rect(px, w, 12, 0, 17, 5, k); Rect(px, w, 13, 1, 16, 4, plate);
+            Rect(px, w, 1, 5, 18, 19, k); Rect(px, w, 2, 6, 17, 18, plate);       // cuerpo blindado
+            Rect(px, w, 2, 16, 17, 18, plateL);
+            for (int x = 4; x < 17; x += 4) Rect(px, w, x, 7, x, 15, Hex("444b59")); // placas
+            Rect(px, w, 3, 8, 5, 9, rust);
+            Rect(px, w, 5, 18, 15, 23, k); Rect(px, w, 6, 19, 14, 22, plate);     // cabeza
+            Rect(px, w, 9, 20, 13, 21, eye);
+            Rect(px, w, 15, 9, 19, 13, k); Rect(px, w, 16, 10, 19, 12, Hex("3a404c")); // cañón al frente
+        }
+
+        static void DrawMegaBot(Color32[] px, int w, int h)
+        {
+            Color32 k = Hex("1a1c2c"), dark = Hex("3a404c"), metal = Hex("6d7380"), metalL = Hex("9aa0aa"),
+                    rust = Hex("9c4a25"), red = Hex("d83a3a"), core = Hex("5ff5ff");
+            Rect(px, w, 12, 0, 22, 12, k); Rect(px, w, 13, 1, 21, 11, dark);      // piernas
+            Rect(px, w, 33, 0, 43, 12, k); Rect(px, w, 34, 1, 42, 11, dark);
+            Rect(px, w, 8, 11, 47, 46, k); Rect(px, w, 9, 12, 46, 45, metal);     // torso
+            Rect(px, w, 9, 40, 46, 45, metalL);
+            Rect(px, w, 10, 14, 16, 20, rust); Rect(px, w, 38, 30, 44, 36, rust); // piezas oxidadas
+            Rect(px, w, 20, 20, 35, 35, k); Rect(px, w, 22, 22, 33, 33, Hex("1f6b7a")); // núcleo
+            Rect(px, w, 24, 24, 31, 31, core); Rect(px, w, 26, 28, 27, 29, Hex("ffffff"));
+            Rect(px, w, 0, 18, 9, 44, k); Rect(px, w, 1, 19, 8, 43, dark);        // brazos
+            Rect(px, w, 46, 18, 55, 44, k); Rect(px, w, 47, 19, 54, 43, dark);
+            Rect(px, w, 0, 12, 10, 19, k); Rect(px, w, 1, 13, 9, 18, red);        // puños rojos
+            Rect(px, w, 45, 12, 55, 19, k); Rect(px, w, 46, 13, 54, 18, red);
+            Rect(px, w, 17, 46, 38, 62, k); Rect(px, w, 18, 47, 37, 61, metal);   // cabeza
+            Rect(px, w, 20, 52, 35, 56, k); Rect(px, w, 21, 53, 34, 55, red);      // visor
+            Rect(px, w, 26, 61, 29, 63, red);                                     // antena
+        }
+
+        static void DrawPressHead(Color32[] px, int w, int h)
+        {
+            Rect(px, w, 0, 0, 31, 15, Hex("1a1c2c"));
+            Rect(px, w, 1, 4, 30, 14, Hex("5d626c"));
+            for (int x = 1; x < 31; x++) Rect(px, w, x, 1, x, 3, ((x / 3) % 2 == 0) ? Hex("ffe14a") : Hex("2a2c38"));
+            Rect(px, w, 1, 12, 30, 14, Hex("767c87"));
+            Rect(px, w, 4, 7, 5, 8, Hex("9aa0aa")); Rect(px, w, 26, 7, 27, 8, Hex("9aa0aa"));
+        }
+
+        static void DrawPressShaft(Color32[] px, int w, int h)
+        {
+            Rect(px, w, 4, 0, 11, 15, Hex("1a1c2c"));
+            Rect(px, w, 5, 0, 10, 15, Hex("4f5765"));
+            Rect(px, w, 5, 0, 6, 15, Hex("687183"));
+        }
+
         static void DrawOxibot(Color32[] px, int w, int h)
         {
             Color32 k = Hex("1a1c2c"), rust = Hex("9c4a25"), rustL = Hex("c06a35"), metal = Hex("6d7380"), core = Hex("5ff5ff");
@@ -393,6 +450,7 @@ namespace Kael.EditorTools
         {
             public GameObject player, bullet, bolt, shockwave, chatarra, voltio, electabot, oxibot;
             public GameObject spikes, healthPickup, weaponPickup, goal;
+            public GameObject orb, chatarraR, voltioR, electabotR, blindado, megabot, press;
         }
 
         static Prefabs BuildPrefabs(Art art)
@@ -491,7 +549,67 @@ namespace Kael.EditorTools
                 b.dropOnDeath = p.weaponPickup;
                 p.oxibot = SavePrefab(go, "Enemies/OxibotGigante");
             }
+
+            // ── Segunda zona ──
+            p.orb = SavePrefab(MakeProjectile("Esfera_Energia", art.orb, Team.Enemy, 3f, true, groundMask, 0.18f), "Projectiles/Esfera_Energia");
+            Color reinforced = new Color(0.72f, 0.82f, 1f); // placas de metal extra (tono acero)
+            {
+                var go = EnemyObject("Chatarra_Reforzado", art.chatarra, 3, 200, groundMask, new Vector2(0.7f, 0.6f));
+                Reinforce(go, reinforced);
+                var e = go.AddComponent<EnemyPatrol>(); e.groundLayer = groundMask; e.speed = 2.6f;
+                p.chatarraR = SavePrefab(go, "Enemies/Chatarra_Reforzado");
+            }
+            {
+                var go = EnemyObject("Voltio_Reforzado", art.voltio, 5, 300, groundMask, new Vector2(0.55f, 0.55f));
+                Reinforce(go, reinforced);
+                var e = go.AddComponent<EnemyCharger>(); e.groundLayer = groundMask; e.chargeSpeed = 11f; e.cooldownTime = 0.8f;
+                p.voltioR = SavePrefab(go, "Enemies/Voltio_Reforzado");
+            }
+            {
+                var go = EnemyObject("Electabot_Reforzado", art.electabot, 5, 400, groundMask, new Vector2(0.7f, 0.45f));
+                Reinforce(go, reinforced);
+                go.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                var d = go.AddComponent<EnemyDrone>();
+                d.groundLayer = groundMask; d.boltPrefab = p.bolt.GetComponent<Projectile>(); d.attackCooldown = 1f; d.attackWidth = 1.8f;
+                p.electabotR = SavePrefab(go, "Enemies/Electabot_Reforzado");
+            }
+            {
+                var go = EnemyObject("RobotBlindado", art.blindado, 8, 500, groundMask, new Vector2(1.05f, 1.4f));
+                go.GetComponent<Rigidbody2D>().mass = 20f;
+                var e = go.AddComponent<EnemyArmored>();
+                e.groundLayer = groundMask; e.blastPrefab = p.orb.GetComponent<Projectile>();
+                p.blindado = SavePrefab(go, "Enemies/RobotBlindado");
+            }
+            {
+                var go = EnemyObject("MegaBot", art.megabot, 60, 3000, groundMask, new Vector2(2.9f, 3.7f));
+                go.GetComponent<Rigidbody2D>().mass = 80f;
+                go.GetComponent<Health>().destroyOnDeath = false;
+                var b = go.AddComponent<BossMegaBot>();
+                b.groundLayer = groundMask;
+                b.boltPrefab = p.bolt.GetComponent<Projectile>();
+                b.orbPrefab = p.orb.GetComponent<Projectile>();
+                p.megabot = SavePrefab(go, "Enemies/MegaBot");
+            }
+            {
+                // Prensa trituradora: cabeza sólida que cae + pistón que se estira desde el techo
+                var go = SpriteObject("PrensaTrituradora", art.pressHead, 2);
+                var rb = go.AddComponent<Rigidbody2D>(); rb.bodyType = RigidbodyType2D.Kinematic; rb.useFullKinematicContacts = true;
+                go.AddComponent<BoxCollider2D>().size = new Vector2(1.9f, 0.95f);
+                var d = go.AddComponent<DamageOnContact>(); d.team = Team.Enemy; d.damage = 2;
+                var pr = go.AddComponent<CrusherPress>(); pr.groundLayer = groundMask;
+                var shaft = SpriteObject("Piston", art.pressShaft, 1);
+                shaft.transform.SetParent(go.transform, false);
+                var ssr = shaft.GetComponent<SpriteRenderer>(); ssr.drawMode = SpriteDrawMode.Tiled; ssr.size = new Vector2(1f, 1f);
+                pr.shaft = ssr;
+                p.press = SavePrefab(go, "Level/PrensaTrituradora");
+            }
             return p;
+        }
+
+        static void Reinforce(GameObject go, Color tint)
+        {
+            go.GetComponent<SpriteRenderer>().color = tint;
+            go.transform.localScale = new Vector3(1.15f, 1.15f, 1f);
         }
 
         static GameObject SpriteObject(string name, Sprite sprite, int order)
@@ -571,7 +689,7 @@ namespace Kael.EditorTools
             follow.maxBounds = new Vector2(W, H);
 
             new GameObject("GameManager").AddComponent<GameManager>();
-            new GameObject("AudioManager").AddComponent<AudioManager>();
+            MakeAudioManager();
 
             // Fondo por capas según el GDD (exterior industrial con parallax + sala de Oxibot)
             KaelBackgroundBuilder.CreateBackgrounds(W, H, cam);
@@ -607,6 +725,17 @@ namespace Kael.EditorTools
                         case '^': Place(pf.spikes, x, y, level, false); break;
                         case 'H': Place(pf.healthPickup, x, y, items, false); break;
                         case 'G': Place(pf.goal, x, y, items, true); break;
+                        case 'c': Place(pf.chatarraR, x, y, enemies, true); break;
+                        case 'v': Place(pf.voltioR, x, y, enemies, true); break;
+                        case 'e': Place(pf.electabotR, x, y, enemies, false); break;
+                        case 'A': Place(pf.blindado, x, y, enemies, true); break;
+                        case 'M': Place(pf.megabot, x, y, enemies, true); break;
+                        case 'T':
+                            var press = Place(pf.press, x, y, level, false);
+                            var cp = press.GetComponent<CrusherPress>();
+                            cp.startDelay = (x % 3) * 0.6f; // que no caigan todas a la vez
+                            PrefabUtility.RecordPrefabInstancePropertyModifications(cp);
+                            break;
                     }
                 }
             }
@@ -684,6 +813,23 @@ namespace Kael.EditorTools
             if (onGround && sr != null && sr.sprite != null) halfH = sr.sprite.bounds.extents.y;
             go.transform.position = new Vector3(x + 0.5f, y + halfH + (onGround ? 0.01f : 0f), 0f);
             return go;
+        }
+
+        /// <summary>Crea el AudioManager y le asigna los audios de Assets/Audio si existen.</summary>
+        static AudioManager MakeAudioManager()
+        {
+            var am = new GameObject("AudioManager").AddComponent<AudioManager>();
+            AudioClip Clip(string n) => AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/" + n + ".wav");
+            am.music = Clip("Music/TemaPrincipal");
+            am.jump = Clip("SFX/Salto");
+            am.shoot = Clip("SFX/Disparo");
+            am.playerHurt = Clip("SFX/DanoKael");
+            am.enemyHit = Clip("SFX/GolpeEnemigo");
+            am.enemyDeath = Clip("SFX/Explosion");
+            am.pickup = Clip("SFX/Recoger");
+            am.bossSlam = Clip("SFX/GolpeFuerte");
+            am.uiClick = Clip("SFX/Click");
+            return am;
         }
 
         static Camera MakeCamera(float size)
@@ -856,7 +1002,7 @@ namespace Kael.EditorTools
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             MakeCamera(5f);
-            new GameObject("AudioManager").AddComponent<AudioManager>();
+            MakeAudioManager();
 
             Canvas canvas = MakeCanvas("Canvas_Menu");
             Transform root = canvas.transform;
@@ -916,7 +1062,7 @@ namespace Kael.EditorTools
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             MakeCamera(5f);
-            new GameObject("AudioManager").AddComponent<AudioManager>();
+            MakeAudioManager();
 
             Canvas canvas = MakeCanvas("Canvas_" + sceneName);
             Transform root = canvas.transform;

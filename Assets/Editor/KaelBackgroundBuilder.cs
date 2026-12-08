@@ -26,6 +26,9 @@ namespace Kael.EditorTools
         /// <summary>Coordenada x del mundo donde empieza la sala del jefe (el arte SalaOxibot.png está hecho para x 109–152).</summary>
         const float BossRoomStartX = 109f;
 
+        /// <summary>Coordenada x donde empieza la segunda zona (después de la sala de Oxibot).</summary>
+        const float Zone2StartX = 152f;
+
         [MenuItem("Kael/Actualizar fondo del nivel", priority = 1)]
         public static void UpdateLevelBackground()
         {
@@ -62,6 +65,7 @@ namespace Kael.EditorTools
             Sprite far = ImportSprite("FabricasLejanas.png");
             Sprite near = ImportSprite("FabricasCercanas.png");
             Sprite room = ImportSprite("SalaOxibot.png");
+            Sprite depths = File.Exists(Folder + "Profundidades.png") ? ImportSprite("Profundidades.png") : null;
 
             var root = new GameObject("Fondos").transform;
 
@@ -95,6 +99,20 @@ namespace Kael.EditorTools
                 sr.sortingOrder = -15;
                 Vector2 size = room.bounds.size;
                 go.transform.position = new Vector3(BossRoomStartX + size.x * 0.5f, size.y * 0.5f, 0f);
+            }
+
+            // 5) Segunda zona: las profundidades de la fábrica (interior, fijo en el mundo)
+            if (depths != null && levelWidth > Zone2StartX + 1f)
+            {
+                var go = new GameObject("Profundidades");
+                go.transform.SetParent(root);
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = depths;
+                sr.drawMode = SpriteDrawMode.Tiled;
+                float width = levelWidth - Zone2StartX;
+                sr.size = new Vector2(width, levelHeight);
+                sr.sortingOrder = -15;
+                go.transform.position = new Vector3(Zone2StartX + width * 0.5f, levelHeight * 0.5f, 0f);
             }
         }
 
