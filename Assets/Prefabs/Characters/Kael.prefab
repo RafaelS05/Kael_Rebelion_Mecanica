@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3282301628693277034}
   - component: {fileID: 1929946903383010401}
   - component: {fileID: 9139486389407376763}
+  - component: {fileID: 5283330256093197693}
   m_Layer: 9
   m_Name: Kael
   m_TagString: Player
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 21300000, guid: 0a8609ace106d44d19ab624189c2921e, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a43b63ea4993c4a62af58c0d227142a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -222,3 +223,29 @@ MonoBehaviour:
     cooldown: 0.18
     color: {r: 1, g: 0.45, b: 0.95, a: 1}
     projectileScale: 1.6
+--- !u!114 &5283330256093197693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4879913948363680613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1967d5ab5254349e7be0bc72246efd87, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idle:
+  - {fileID: 21300000, guid: a43b63ea4993c4a62af58c0d227142a7, type: 3}
+  - {fileID: 21300000, guid: fe90379aaf881485d91fd756239b2fcb, type: 3}
+  walk:
+  - {fileID: 21300000, guid: 7a5311f6c7b5548d69c867e568c555ff, type: 3}
+  - {fileID: 21300000, guid: 0ef8fd85cfdd4433fb4c49502b6bc4e9, type: 3}
+  - {fileID: 21300000, guid: 07c89435c95914c589f21a34f3006234, type: 3}
+  - {fileID: 21300000, guid: 030da3dffd4de48d2843dd24dc281497, type: 3}
+  jump: {fileID: 21300000, guid: ff20efc4ccf3f4107903fddfe8bd9642, type: 3}
+  fall: {fileID: 21300000, guid: e7ccbc4d0646e491998433aaa8cd969d, type: 3}
+  shoot: {fileID: 21300000, guid: 670eba8a60594405aa8b46240d647354, type: 3}
+  idleFps: 2
+  walkFps: 10
+  shootPoseTime: 0.15

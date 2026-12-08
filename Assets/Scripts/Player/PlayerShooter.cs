@@ -31,6 +31,8 @@ namespace Kael
         };
 
         public int WeaponIndex { get; private set; }
+        /// <summary>Momento del último disparo (lo usa PlayerAnimator para la pose de disparo).</summary>
+        public float LastShotTime { get; private set; } = -10f;
         public WeaponData Current => weapons[Mathf.Clamp(WeaponIndex, 0, weapons.Length - 1)];
 
         /// <summary>Se dispara cuando cambia el arma (para el HUD).</summary>
@@ -67,6 +69,7 @@ namespace Kael
 
             WeaponData w = Current;
             nextShotTime = Time.time + w.cooldown;
+            LastShotTime = Time.time;
             int dir = controller.Facing;
             Vector3 pos = transform.position + new Vector3(muzzleOffset.x * dir, muzzleOffset.y, 0f);
 

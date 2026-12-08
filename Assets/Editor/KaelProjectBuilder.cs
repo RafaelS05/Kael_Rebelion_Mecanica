@@ -84,6 +84,7 @@ namespace Kael.EditorTools
                 EditorUtility.DisplayProgressBar("Kael", "Creando tiles y prefabs...", 0.4f);
                 var tiles = BuildTiles(art);
                 var prefabs = BuildPrefabs(art);
+                KaelAnimationSetup.Apply(true); // animaciones de Kael y enemigos
 
                 EditorUtility.DisplayProgressBar("Kael", "Creando escenas...", 0.6f);
                 string menu = BuildMenuScene(art);

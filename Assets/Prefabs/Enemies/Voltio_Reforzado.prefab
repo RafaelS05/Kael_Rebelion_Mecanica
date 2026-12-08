@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6504441576201147040}
   - component: {fileID: 2016015013997265748}
   - component: {fileID: 3084138140576849383}
+  - component: {fileID: 2824993142341275155}
   m_Layer: 10
   m_Name: Voltio_Reforzado
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: fdcf9c476ddd147ed8d8186e747591e9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6b305d1f75e2242f188eff452208ef57, type: 3}
   m_Color: {r: 0.72, g: 0.82, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -206,3 +207,20 @@ MonoBehaviour:
   maxChargeTime: 1.6
   cooldownTime: 0.8
   windupColor: {r: 1, g: 0.45, b: 0.45, a: 1}
+--- !u!114 &2824993142341275155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5113919198452741899}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9a8230885b1e4d28bd8c95e5d43ea20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 6b305d1f75e2242f188eff452208ef57, type: 3}
+  - {fileID: 21300000, guid: 7ed1ac3db82ff4f5dabe4d5994a91c75, type: 3}
+  fps: 5
+  onlyWhenMoving: 0
