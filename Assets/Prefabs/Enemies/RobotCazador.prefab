@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   team: 1
-  maxHealth: 2
+  maxHealth: 1
   invulnerableTime: 0
   destroyOnDeath: 1
   scoreValue: 200

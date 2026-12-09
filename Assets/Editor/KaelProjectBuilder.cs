@@ -630,7 +630,7 @@ namespace Kael.EditorTools
             {
                 bool r = i == 1;
                 var go = EnemyObject(r ? "RobotCazador_Reforzado" : "RobotCazador", cazFly != null ? cazFly[0] : art.electabot,
-                                     r ? 4 : 2, r ? 350 : 200, groundMask, new Vector2(0.75f, 0.45f));
+                                     r ? 4 : 1, r ? 350 : 200, groundMask, new Vector2(0.75f, 0.45f));
                 if (r) Reinforce(go, reinforced);
                 go.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
                 var e = go.AddComponent<EnemyHunter>();
