@@ -48,6 +48,7 @@ namespace Kael
                 {
                     chargeEnd = Time.time + chargeTime;
                     health.SetBaseColor(sr, chargeColor);
+                    Pose("cargar");
                     rb.velocity = new Vector2(0f, rb.velocity.y);
                     return;
                 }
@@ -65,6 +66,7 @@ namespace Kael
             chargeEnd = -1f;
             nextShot = Time.time + cooldown;
             health.SetBaseColor(sr, normalColor);
+            Unpose();
             if (blastPrefab == null) return;
             Bounds b = col.bounds;
             Vector3 pos = new Vector3(b.center.x + facing * (b.extents.x + 0.3f), b.center.y + 0.1f, 0f);

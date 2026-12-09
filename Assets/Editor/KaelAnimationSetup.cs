@@ -61,7 +61,9 @@ namespace Kael.EditorTools
             {
                 var existing = AssetDatabase.LoadAssetAtPath<GameObject>(kaelPrefab);
                 var pa = existing != null ? existing.GetComponent<PlayerAnimator>() : null;
-                if (pa != null && pa.walk != null && pa.walk.Length > 0 && pa.walk[0] != null) return;
+                var chat = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Enemies/Chatarra.prefab");
+                var ch = chat != null ? chat.GetComponent<Health>() : null;
+                if (pa != null && pa.walk != null && pa.walk.Length > 0 && pa.walk[0] != null && ch != null && ch.deathEffect != null) return;
             }
 
             Sprite[] kaelIdle = Load("Kael_Quieto_0", "Kael_Quieto_1");
@@ -91,8 +93,71 @@ namespace Kael.EditorTools
             Loop(new[] { "Assets/Prefabs/Enemies/Electabot.prefab", "Assets/Prefabs/Enemies/Electabot_Reforzado.prefab" },
                  Load("Electabot_0", "Electabot_1"), 12f, false);
 
+            // Poses de jefes y Robot Blindado
+            Poser(new[] { "Assets/Prefabs/Enemies/OxibotGigante.prefab" }, Load("Oxibot_Caminar_0", "Oxibot_Caminar_1"),
+                  new[] { "levantar", "aturdido" }, Load("Oxibot_Levantar", "Oxibot_Aturdido"), 4f, false);
+            Poser(new[] { "Assets/Prefabs/Enemies/MegaBot.prefab" }, Load("MegaBot_Caminar_0", "MegaBot_Caminar_1"),
+                  new[] { "nucleo" }, Load("MegaBot_Nucleo"), 6f, false);
+            Poser(new[] { "Assets/Prefabs/Enemies/RobotBlindado.prefab" }, Load("RobotBlindado_Caminar_0", "RobotBlindado_Caminar_1"),
+                  new[] { "cargar" }, Load("RobotBlindado_Cargar"), 4f, false);
+
+            // Explosión al destruir cualquier enemigo
+            Fx fx = EnsureEffectPrefabs();
+            if (fx.explosion != null)
+                foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/Enemies" }))
+                {
+                    string path = AssetDatabase.GUIDToAssetPath(guid);
+                    Configure(path, go => { var h = go.GetComponent<Health>(); if (h != null) h.deathEffect = fx.explosion; });
+                }
+
             AssetDatabase.SaveAssets();
-            Debug.Log("[Kael] Animaciones asignadas a Kael, Chatarra, Voltio y Electabot.");
+            Debug.Log("[Kael] Animaciones asignadas: Kael, enemigos, jefes y explosiones.");
+        }
+
+        public struct Fx { public GameObject explosion, impact; }
+
+        /// <summary>Crea (o actualiza) los prefabs de efectos: explosión de 3 cuadros e impacto del golpe.</summary>
+        public static Fx EnsureEffectPrefabs()
+        {
+            var fx = new Fx();
+            Sprite[] boom = Load("Explosion_0", "Explosion_1", "Explosion_2");
+            if (boom != null)
+            {
+                var go = new GameObject("Explosion");
+                var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = boom[0]; sr.sortingOrder = 7;
+                var ea = go.AddComponent<EffectAnimator>(); ea.frames = boom; ea.fps = 14f;
+                fx.explosion = PrefabUtility.SaveAsPrefabAsset(go, "Assets/Prefabs/Level/Explosion.prefab");
+                Object.DestroyImmediate(go);
+            }
+            Sprite arc = One("ImpactoBrazo");
+            if (arc != null)
+            {
+                var go = new GameObject("ImpactoBrazo");
+                var sr = go.AddComponent<SpriteRenderer>(); sr.sprite = arc; sr.sortingOrder = 7; sr.color = new Color(1f, 0.85f, 0.45f);
+                go.AddComponent<EffectAnimator>().singleFrameDuration = 0.15f;
+                fx.impact = PrefabUtility.SaveAsPrefabAsset(go, "Assets/Prefabs/Level/ImpactoBrazo.prefab");
+                Object.DestroyImmediate(go);
+            }
+            return fx;
+        }
+
+        /// <summary>Configura un SpritePoser (caminar + poses con nombre) en los prefabs indicados.</summary>
+        public static void Poser(string[] prefabs, Sprite[] walk, string[] names, Sprite[] poses, float fps, bool always)
+        {
+            if (walk == null) return;
+            foreach (string path in prefabs)
+            {
+                if (!File.Exists(path)) continue;
+                Configure(path, go => SetupPoser(go, walk, names, poses, fps, always));
+            }
+        }
+
+        public static void SetupPoser(GameObject go, Sprite[] walk, string[] names, Sprite[] poses, float fps, bool always)
+        {
+            var p = go.GetComponent<SpritePoser>();
+            if (p == null) p = go.AddComponent<SpritePoser>();
+            p.walk = walk; p.walkFps = fps; p.poseNames = names; p.poseSprites = poses; p.alwaysAnimate = always;
+            go.GetComponent<SpriteRenderer>().sprite = walk[0];
         }
 
         static void Loop(string[] prefabs, Sprite[] frames, float fps, bool onlyWhenMoving)
@@ -127,7 +192,7 @@ namespace Kael.EditorTools
             }
         }
 
-        static Sprite One(string name)
+        public static Sprite One(string name)
         {
             string path = Anim + name + ".png";
             var s = AssetDatabase.LoadAssetAtPath<Sprite>(path);
@@ -139,7 +204,7 @@ namespace Kael.EditorTools
             return s;
         }
 
-        static Sprite[] Load(params string[] names)
+        public static Sprite[] Load(params string[] names)
         {
             var list = new Sprite[names.Length];
             for (int i = 0; i < names.Length; i++)

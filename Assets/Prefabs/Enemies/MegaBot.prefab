@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3130339324706906185}
   - component: {fileID: 8737270624440533598}
   - component: {fileID: 7417473481808124266}
+  - component: {fileID: 4592133575942566439}
   m_Layer: 10
   m_Name: MegaBot
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: 9d807f834af6d4162bf3b7b1e8d3db61, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7b08f329839d048ebba153e3061afffe, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -168,6 +169,7 @@ MonoBehaviour:
   invulnerableTime: 0
   destroyOnDeath: 0
   scoreValue: 3000
+  deathEffect: {fileID: 2886797353492409112, guid: 11a7c94d099bb44d79c626fb8a346ae3, type: 3}
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
 --- !u!114 &8737270624440533598
 MonoBehaviour:
@@ -216,3 +218,24 @@ MonoBehaviour:
   orbSpeed: 9
   restTime: 1.1
   restColor: {r: 0.6, g: 0.65, b: 0.8, a: 1}
+--- !u!114 &4592133575942566439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7573170455454354542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c243baada0ec54013ac1d89ff4c7bc55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  walk:
+  - {fileID: 21300000, guid: 7b08f329839d048ebba153e3061afffe, type: 3}
+  - {fileID: 21300000, guid: d7f50f5a8c9c64fb396cba02ad3fafbd, type: 3}
+  walkFps: 6
+  alwaysAnimate: 0
+  poseNames:
+  - nucleo
+  poseSprites:
+  - {fileID: 21300000, guid: 0e4a56c1cbcb24b498636a1fad797f0f, type: 3}

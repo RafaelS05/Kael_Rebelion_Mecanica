@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5209646782253904950}
   - component: {fileID: 3481653084641342359}
   - component: {fileID: 488272629088850996}
+  - component: {fileID: 8946936293212613904}
   m_Layer: 10
   m_Name: OxibotGigante
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: 436bbeb20a3374f2da55d0f67effd988, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2b2cb6aceae0d491ab9e59384aa5711f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -168,6 +169,7 @@ MonoBehaviour:
   invulnerableTime: 0
   destroyOnDeath: 0
   scoreValue: 1000
+  deathEffect: {fileID: 2886797353492409112, guid: 11a7c94d099bb44d79c626fb8a346ae3, type: 3}
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
 --- !u!114 &3481653084641342359
 MonoBehaviour:
@@ -215,3 +217,26 @@ MonoBehaviour:
   stunColor: {r: 0.55, g: 0.6, b: 0.75, a: 1}
   dropOnDeath: {fileID: 7711630342031469962, guid: 4576107b4cf2d4c3e832dee6fd4d56df, type: 3}
   doorsToOpen: []
+--- !u!114 &8946936293212613904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7646258985894060977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c243baada0ec54013ac1d89ff4c7bc55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  walk:
+  - {fileID: 21300000, guid: 2b2cb6aceae0d491ab9e59384aa5711f, type: 3}
+  - {fileID: 21300000, guid: 4990b8434d22d421484cbfc6b4a28108, type: 3}
+  walkFps: 4
+  alwaysAnimate: 0
+  poseNames:
+  - levantar
+  - aturdido
+  poseSprites:
+  - {fileID: 21300000, guid: 973570fe498d5482c80559fd78873ef7, type: 3}
+  - {fileID: 21300000, guid: aca9c71758e414b23ac64ed0bf3889d0, type: 3}

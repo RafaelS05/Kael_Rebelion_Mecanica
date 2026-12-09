@@ -91,7 +91,9 @@ namespace Kael
 
                 // 2) Golpe al suelo
                 Tint(slamColor);
+                Pose("levantar");
                 yield return new WaitForSeconds(slamTelegraph / speedMultiplier);
+                Unpose();
                 Slam();
                 Tint(normalColor);
                 yield return new WaitForSeconds(0.8f);
@@ -111,7 +113,9 @@ namespace Kael
 
                 // 4) Aturdido: momento ideal para atacar
                 Tint(stunColor);
+                Pose("aturdido");
                 yield return new WaitForSeconds(stunTime);
+                Unpose();
                 Tint(normalColor);
             }
         }

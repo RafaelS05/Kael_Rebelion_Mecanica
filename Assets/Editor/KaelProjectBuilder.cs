@@ -452,6 +452,7 @@ namespace Kael.EditorTools
             public GameObject player, bullet, bolt, shockwave, chatarra, voltio, electabot, oxibot;
             public GameObject spikes, healthPickup, weaponPickup, goal;
             public GameObject orb, chatarraR, voltioR, electabotR, blindado, megabot, press;
+            public GameObject mecanico, mecanicoR, cazador, cazadorR;
         }
 
         static Prefabs BuildPrefabs(Art art)
@@ -604,6 +605,42 @@ namespace Kael.EditorTools
                 pr.shaft = ssr;
                 p.press = SavePrefab(go, "Level/PrensaTrituradora");
             }
+
+            // ── Robot Mecánico y Robot Cazador (zona 1) y sus versiones reforzadas (zona 2) ──
+            var fx = KaelAnimationSetup.EnsureEffectPrefabs();
+            Sprite[] mecWalk = KaelAnimationSetup.Load("RobotMecanico_Caminar_0", "RobotMecanico_Caminar_1");
+            Sprite[] mecPoses = KaelAnimationSetup.Load("RobotMecanico_Levantar", "RobotMecanico_Golpe");
+            Sprite[] cazFly = KaelAnimationSetup.Load("RobotCazador_Volar_0", "RobotCazador_Volar_1");
+            Sprite[] cazPoses = KaelAnimationSetup.Load("RobotCazador_Fijar");
+            for (int i = 0; i < 2; i++)
+            {
+                bool r = i == 1;
+                var go = EnemyObject(r ? "RobotMecanico_Reforzado" : "RobotMecanico", mecWalk != null ? mecWalk[0] : art.chatarra,
+                                     r ? 8 : 4, r ? 400 : 250, groundMask, new Vector2(0.8f, 1.05f));
+                if (r) Reinforce(go, reinforced);
+                var e = go.AddComponent<EnemyBrawler>();
+                e.groundLayer = groundMask; e.impactEffect = fx.impact;
+                if (r) { e.speed = 1.9f; e.cooldown = 0.7f; e.windupTime = 0.35f; }
+                if (mecWalk != null && mecPoses != null)
+                    KaelAnimationSetup.SetupPoser(go, mecWalk, new[] { "levantar", "golpe" }, mecPoses, 5f, false);
+                var saved = SavePrefab(go, r ? "Enemies/RobotMecanico_Reforzado" : "Enemies/RobotMecanico");
+                if (r) p.mecanicoR = saved; else p.mecanico = saved;
+            }
+            for (int i = 0; i < 2; i++)
+            {
+                bool r = i == 1;
+                var go = EnemyObject(r ? "RobotCazador_Reforzado" : "RobotCazador", cazFly != null ? cazFly[0] : art.electabot,
+                                     r ? 4 : 2, r ? 350 : 200, groundMask, new Vector2(0.75f, 0.45f));
+                if (r) Reinforce(go, reinforced);
+                go.GetComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+                var e = go.AddComponent<EnemyHunter>();
+                e.groundLayer = groundMask;
+                if (r) { e.dashSpeed = 12f; e.attackCooldown = 1.6f; e.followSpeed = 3.8f; }
+                if (cazFly != null && cazPoses != null)
+                    KaelAnimationSetup.SetupPoser(go, cazFly, new[] { "fijar" }, cazPoses, 10f, true);
+                var saved = SavePrefab(go, r ? "Enemies/RobotCazador_Reforzado" : "Enemies/RobotCazador");
+                if (r) p.cazadorR = saved; else p.cazador = saved;
+            }
             return p;
         }
 
@@ -731,6 +768,10 @@ namespace Kael.EditorTools
                         case 'e': Place(pf.electabotR, x, y, enemies, false); break;
                         case 'A': Place(pf.blindado, x, y, enemies, true); break;
                         case 'M': Place(pf.megabot, x, y, enemies, true); break;
+                        case 'R': Place(pf.mecanico, x, y, enemies, true); break;
+                        case 'r': Place(pf.mecanicoR, x, y, enemies, true); break;
+                        case 'W': Place(pf.cazador, x, y, enemies, false); break;
+                        case 'w': Place(pf.cazadorR, x, y, enemies, false); break;
                         case 'T':
                             var press = Place(pf.press, x, y, level, false);
                             var cp = press.GetComponent<CrusherPress>();
@@ -908,6 +949,29 @@ namespace Kael.EditorTools
             return t;
         }
 
+        /// <summary>
+        /// Fondo industrial para menú y pantallas finales: cielo contaminado + fábricas en dos capas
+        /// (mismas imágenes del nivel) con una capa oscura para que el texto se lea bien.
+        /// </summary>
+        static void IndustrialBackground(Transform root)
+        {
+            Stretch(Panel("Fondo", root, Hex("1d2231")).rectTransform);
+            void Layer(string name, string file, float height)
+            {
+                var sp = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/Backgrounds/" + file);
+                if (sp == null) return;
+                var img = UiObject(name, root).gameObject.AddComponent<Image>();
+                img.sprite = sp; img.type = Image.Type.Tiled; img.pixelsPerUnitMultiplier = 1.5625f; // pixel art x4
+                img.raycastTarget = false;
+                var rt = img.rectTransform;
+                rt.anchorMin = new Vector2(0f, 0f); rt.anchorMax = new Vector2(1f, 0f); rt.pivot = new Vector2(0.5f, 0f);
+                rt.anchoredPosition = Vector2.zero; rt.sizeDelta = new Vector2(0f, height);
+            }
+            Layer("FabricasLejanas", "FabricasLejanas.png", 512f);
+            Layer("FabricasCercanas", "FabricasCercanas.png", 640f);
+            Stretch(Panel("Oscurecer", root, new Color(0.05f, 0.07f, 0.1f, 0.45f)).rectTransform);
+        }
+
         static Button MakeButton(string name, Transform parent, string text, Vector2 pos, Vector2 size)
         {
             var rt = Place(UiObject(name, parent), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), pos, size);
@@ -1007,7 +1071,7 @@ namespace Kael.EditorTools
 
             Canvas canvas = MakeCanvas("Canvas_Menu");
             Transform root = canvas.transform;
-            Stretch(Panel("Fondo", root, UiGreen).rectTransform);
+            IndustrialBackground(root);
 
             var frame = Panel("Marco", root, new Color(0f, 0f, 0f, 0f));
             Stretch(frame.rectTransform);
@@ -1067,7 +1131,7 @@ namespace Kael.EditorTools
 
             Canvas canvas = MakeCanvas("Canvas_" + sceneName);
             Transform root = canvas.transform;
-            Stretch(Panel("Fondo", root, UiGreen).rectTransform);
+            IndustrialBackground(root);
 
             var title = Label("Titulo", root, titleText, 90, accent);
             Place(title.rectTransform, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -150f), new Vector2(1600f, 130f));

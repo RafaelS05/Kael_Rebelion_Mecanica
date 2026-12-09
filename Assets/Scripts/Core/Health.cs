@@ -22,6 +22,8 @@ namespace Kael
         public bool destroyOnDeath = true;
         [Tooltip("Puntos que suma al puntaje cuando muere (solo enemigos).")]
         public int scoreValue = 100;
+        [Tooltip("Efecto que aparece al morir (explosión).")]
+        public GameObject deathEffect;
 
         [Header("Feedback visual")]
         public Color hurtColor = new Color(1f, 0.35f, 0.35f);
@@ -96,9 +98,21 @@ namespace Kael
             {
                 ScoreManager.Add(scoreValue);
                 AudioManager.Play(Sfx.EnemyDeath);
+                SpawnDeathEffect();
             }
             OnDeath?.Invoke();
             if (destroyOnDeath) Destroy(gameObject);
+        }
+
+        void SpawnDeathEffect()
+        {
+            if (deathEffect == null) return;
+            GameObject fx = Instantiate(deathEffect, transform.position, Quaternion.identity);
+            // Explosión proporcional al tamaño del enemigo (los jefes explotan más grande)
+            float size = 1f;
+            if (renderers != null && renderers.Length > 0 && renderers[0] != null)
+                size = Mathf.Max(1f, renderers[0].bounds.size.y);
+            fx.transform.localScale = Vector3.one * size;
         }
 
         IEnumerator Flash()

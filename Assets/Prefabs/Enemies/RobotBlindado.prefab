@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 8811642876490872164}
   - component: {fileID: 7398889245842369782}
   - component: {fileID: 6731459252515525018}
+  - component: {fileID: 1790053180026018306}
   m_Layer: 10
   m_Name: RobotBlindado
   m_TagString: Untagged
@@ -78,7 +79,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 4
-  m_Sprite: {fileID: 21300000, guid: 32fac4dfb2ca94f32a929722cda3b497, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8525cac2f83cd420fafd7cd29ac9450b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -168,6 +169,7 @@ MonoBehaviour:
   invulnerableTime: 0
   destroyOnDeath: 1
   scoreValue: 500
+  deathEffect: {fileID: 2886797353492409112, guid: 11a7c94d099bb44d79c626fb8a346ae3, type: 3}
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
 --- !u!114 &7398889245842369782
 MonoBehaviour:
@@ -208,3 +210,24 @@ MonoBehaviour:
   blastSpeed: 9
   chargeColor: {r: 1, g: 0.55, b: 0.3, a: 1}
   blastColor: {r: 1, g: 0.6, b: 0.25, a: 1}
+--- !u!114 &1790053180026018306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866392453617793988}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c243baada0ec54013ac1d89ff4c7bc55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  walk:
+  - {fileID: 21300000, guid: 8525cac2f83cd420fafd7cd29ac9450b, type: 3}
+  - {fileID: 21300000, guid: 57564a928e8d94e458ff91bd43155b4e, type: 3}
+  walkFps: 4
+  alwaysAnimate: 0
+  poseNames:
+  - cargar
+  poseSprites:
+  - {fileID: 21300000, guid: 1af18b0c83d3d417095c0b20a4a2ea9f, type: 3}

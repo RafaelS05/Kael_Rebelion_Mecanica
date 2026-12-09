@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1875717137818546052}
   - component: {fileID: 1421650386002342263}
   - component: {fileID: 5279326759618026580}
-  - component: {fileID: 2025295942966213492}
+  - component: {fileID: 1726694652486579995}
   m_Layer: 10
   m_Name: Chatarra_Reforzado
   m_TagString: Untagged
@@ -169,6 +169,7 @@ MonoBehaviour:
   invulnerableTime: 0
   destroyOnDeath: 1
   scoreValue: 200
+  deathEffect: {fileID: 2886797353492409112, guid: 11a7c94d099bb44d79c626fb8a346ae3, type: 3}
   hurtColor: {r: 1, g: 0.35, b: 0.35, a: 1}
 --- !u!114 &1421650386002342263
 MonoBehaviour:
@@ -201,7 +202,7 @@ MonoBehaviour:
     m_Bits: 256
   startFacing: -1
   speed: 2.6
---- !u!114 &2025295942966213492
+--- !u!114 &1726694652486579995
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

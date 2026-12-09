@@ -120,8 +120,10 @@ namespace Kael
 
                 // 3) Descargas de energía desde el techo (avisa iluminando el núcleo)
                 Tint(coreColor);
+                Pose("nucleo");
                 yield return new WaitForSeconds(0.7f / speedMultiplier);
                 Tint(normalColor);
+                Unpose();
                 int waves = phaseTwo ? 3 : 2;
                 for (int w = 0; w < waves; w++)
                 {
@@ -132,8 +134,10 @@ namespace Kael
                 // 4) Rayo del núcleo: tres esferas en abanico
                 SetFacing(DirectionToPlayer);
                 Tint(coreColor);
+                Pose("nucleo");
                 yield return new WaitForSeconds(0.5f / speedMultiplier);
                 FireOrbs();
+                Unpose();
                 Tint(normalColor);
 
                 // 5) Pausa breve: ventana para atacar

@@ -17,6 +17,7 @@ namespace Kael
         protected Transform player;
         protected Health playerHealth;
         protected int facing;
+        protected SpritePoser poser;
 
         protected virtual void Awake()
         {
@@ -24,7 +25,12 @@ namespace Kael
             col = GetComponent<Collider2D>();
             sr = GetComponentInChildren<SpriteRenderer>();
             health = GetComponent<Health>();
+            poser = GetComponent<SpritePoser>();
         }
+
+        /// <summary>Muestra una pose de animación (si el enemigo tiene SpritePoser).</summary>
+        protected void Pose(string name) { if (poser != null) poser.SetPose(name); }
+        protected void Unpose() { if (poser != null) poser.ClearPose(); }
 
         protected virtual void Start()
         {
